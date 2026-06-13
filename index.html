@@ -3,83 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7f5" />
   <title>ChefFlow</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <h1>ChefFlow</h1>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11h18" />
+        <path d="M5 11a7 7 0 0 0 14 0" />
+        <path d="M9 3c-.6 1 .6 2 0 3" />
+        <path d="M14 3c-.6 1 .6 2 0 3" />
+      </svg>
+      <span class="brand-name">Chef<span class="brand-accent">Flow</span></span>
+    </div>
     <p class="tagline">Tell us about your day. Get a meal plan, grocery list, swaps, and budget check.</p>
   </header>
 
   <main id="main">
-    <section class="card" aria-labelledby="form-heading">
+    <section class="card form-card" aria-labelledby="form-heading">
       <h2 id="form-heading">Today's details</h2>
 
-      <div class="field">
-        <label for="dayType">How busy is today?</label>
-        <select id="dayType" name="dayType">
-          <option value="busy">Busy (quick meals only)</option>
-          <option value="moderate" selected>Moderate</option>
-          <option value="relaxed">Relaxed (more time to cook)</option>
-        </select>
+      <div class="field-grid">
+        <div class="field">
+          <label for="dayType">How busy is today?</label>
+          <select id="dayType" name="dayType">
+            <option value="busy">Busy (quick meals only)</option>
+            <option value="moderate" selected>Moderate</option>
+            <option value="relaxed">Relaxed (more time to cook)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="diet">Diet</label>
+          <select id="diet" name="diet">
+            <option value="vegan">Vegan</option>
+            <option value="veg" selected>Vegetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="servings">Servings</label>
+          <input type="number" id="servings" name="servings" min="1" max="20" step="1" value="2" />
+        </div>
+
+        <div class="field">
+          <label for="budget">Budget (INR)</label>
+          <input type="number" id="budget" name="budget" min="0" step="10" value="600" />
+        </div>
       </div>
 
-      <div class="field">
-        <label for="diet">Diet</label>
-        <select id="diet" name="diet">
-          <option value="vegan">Vegan</option>
-          <option value="veg" selected>Vegetarian</option>
-          <option value="nonveg">Non-vegetarian</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="servings">Servings</label>
-        <input type="number" id="servings" name="servings" min="1" max="20" step="1" value="2" />
-      </div>
-
-      <div class="field">
-        <label for="budget">Budget (INR)</label>
-        <input type="number" id="budget" name="budget" min="0" step="10" value="600" />
-      </div>
-
-      <fieldset class="field">
+      <fieldset class="field exclusions">
         <legend>Exclude ingredients</legend>
-        <label class="checkbox">
-          <input type="checkbox" name="exclusions" value="paneer" /> Paneer
-        </label>
-        <label class="checkbox">
-          <input type="checkbox" name="exclusions" value="chicken" /> Chicken
-        </label>
-        <label class="checkbox">
-          <input type="checkbox" name="exclusions" value="egg" /> Egg
-        </label>
-        <label class="checkbox">
-          <input type="checkbox" name="exclusions" value="tofu" /> Tofu
-        </label>
-        <label class="checkbox">
-          <input type="checkbox" name="exclusions" value="soy_sauce" /> Soy sauce
-        </label>
+        <div class="chip-row">
+          <label class="chip">
+            <input type="checkbox" name="exclusions" value="paneer" /> <span>Paneer</span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="exclusions" value="chicken" /> <span>Chicken</span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="exclusions" value="egg" /> <span>Egg</span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="exclusions" value="tofu" /> <span>Tofu</span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="exclusions" value="soy_sauce" /> <span>Soy sauce</span>
+          </label>
+        </div>
       </fieldset>
 
-      <details class="field">
-        <summary>Optional: AI chef's note (Gemini)</summary>
-        <label for="apiKey">Gemini API key</label>
-        <input type="password" id="apiKey" name="apiKey" autocomplete="off"
-               placeholder="Used once for this request, never stored" />
-        <p class="hint">Your key is sent directly to Gemini for this request only. It is never saved or logged.</p>
-      </details>
+      <div class="form-actions">
+        <details class="ai-details">
+          <summary>Optional: AI chef's note (Gemini)</summary>
+          <label for="apiKey">Gemini API key</label>
+          <input type="password" id="apiKey" name="apiKey" autocomplete="off"
+                 placeholder="Used once for this request, never stored" />
+          <p class="hint">Your key is sent directly to Gemini for this request only. It is never saved or logged.</p>
+        </details>
 
-      <button type="button" id="generateBtn" class="primary">Generate plan</button>
+        <button type="button" id="generateBtn" class="primary">Generate plan</button>
+      </div>
     </section>
 
-    <section class="card" aria-labelledby="results-heading">
+    <section class="results-card" aria-labelledby="results-heading">
       <h2 id="results-heading">Your plan</h2>
       <div id="results" aria-live="polite">
-        <p class="placeholder">Fill in the form and press "Generate plan" to see your meal plan, grocery list, substitutions, and budget check.</p>
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11h18" />
+            <path d="M5 11a7 7 0 0 0 14 0" />
+            <path d="M9 3c-.6 1 .6 2 0 3" />
+            <path d="M14 3c-.6 1 .6 2 0 3" />
+          </svg>
+          <p>Fill in your details and press <strong>Generate plan</strong> to see your meal plan, grocery list, substitutions, and budget check.</p>
+        </div>
       </div>
     </section>
   </main>
