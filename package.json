@@ -1,0 +1,11 @@
+{
+  "name": "chefflow",
+  "version": "1.0.0",
+  "description": "AI-assisted cooking to-do list: meal plan, grocery list, substitutions, and budget feasibility.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}

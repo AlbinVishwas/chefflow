@@ -1,0 +1,530 @@
+:root {
+  color-scheme: dark;
+  --bg: #14161a;
+  --surface: #1e2127;
+  --surface-raised: #262a32;
+  --border: #383d47;
+  --border-soft: #2d313a;
+  --text: #e7e9ec;
+  --text-muted: #a3a9b3;
+  --accent: #6fd28b;
+  --accent-strong: #4cb670;
+  --accent-soft: rgba(111, 210, 139, 0.12);
+  --warn: #e0a458;
+  --warn-soft: rgba(224, 164, 88, 0.12);
+  --danger: #e2746c;
+  --danger-soft: rgba(226, 116, 108, 0.12);
+  --focus-ring: #8ab4ff;
+  --focus-glow: rgba(138, 180, 255, 0.3);
+  --radius: 10px;
+  --radius-sm: 6px;
+  /* Emil's stronger custom curves — the built-in CSS easings lack punch. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+::selection {
+  background: var(--accent);
+  color: #06210f;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ---- Entrance animations (only transform + opacity, GPU-friendly) ---- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Never animate from scale(0)/translate-from-nowhere; start close and settle. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--accent);
+  color: #06210f;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  z-index: 100;
+  transition: left 0.16s var(--ease-out), top 0.16s var(--ease-out);
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.site-header {
+  position: relative;
+  padding: 2.5rem 1.25rem 1.5rem;
+  text-align: center;
+  overflow: hidden;
+  animation: fade-in-up 320ms var(--ease-out) both;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 480px;
+  height: 240px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, var(--accent-soft), transparent);
+  pointer-events: none;
+}
+
+.site-header h1 {
+  position: relative;
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  position: relative;
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 800px) {
+  main {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  /* Opacity-only on load so the desktop sticky positioning stays intact. */
+  animation: fade-in 320ms var(--ease-out) both;
+}
+
+main .card:nth-of-type(1) {
+  animation-delay: 70ms;
+}
+
+main .card:nth-of-type(2) {
+  animation-delay: 130ms;
+}
+
+@media (min-width: 800px) {
+  .card {
+    position: sticky;
+    top: 1.25rem;
+  }
+
+  .card:last-child {
+    position: static;
+  }
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.field {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field legend {
+  padding: 0;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+label {
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+select,
+input[type="number"],
+input[type="password"] {
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Focus must win over hover, so it's declared after the hover block below. */
+select:focus-visible,
+input[type="number"]:focus-visible,
+input[type="password"]:focus-visible {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-glow);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: normal;
+  font-size: 0.92rem;
+}
+
+.checkbox input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0.4rem 0 0;
+}
+
+details {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  list-style: none;
+  transition: color 0.15s ease;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.1em;
+  margin-right: 0.35rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+details[open] summary::before {
+  content: "\2212";
+}
+
+button.primary {
+  background: var(--accent);
+  color: #06210f;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  /* Specific properties only — never `transition: all`. */
+  transition: background-color 0.16s var(--ease-out),
+    transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out),
+    opacity 0.16s var(--ease-out);
+}
+
+/* Hover lift is gated so it doesn't stick on touch taps, and is declared
+   before :active so the press feedback wins on mouse press. */
+@media (hover: hover) and (pointer: fine) {
+  button.primary:hover {
+    background: var(--accent-strong);
+    box-shadow: 0 6px 20px -8px var(--accent-soft);
+    transform: translateY(-1px);
+  }
+}
+
+/* Instant, tactile press feedback — the UI feels like it heard the click. */
+button.primary:active {
+  transform: scale(0.97);
+}
+
+button.primary:disabled {
+  cursor: progress;
+  opacity: 0.75;
+  transform: none;
+}
+
+button.primary .spinner {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.5em;
+  vertical-align: -0.15em;
+  border: 2px solid rgba(6, 33, 15, 0.35);
+  border-top-color: #06210f;
+  border-radius: 50%;
+  /* A faster spinner makes loading feel faster, even at identical real time. */
+  animation: spin 0.6s linear infinite;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.placeholder {
+  color: var(--text-muted);
+}
+
+/* Results enter on each generate; stagger 60ms creates a natural cascade.
+   Entering element → ease-out, under 300ms. */
+.result-section {
+  margin-bottom: 1.5rem;
+  animation: fade-in-up 280ms var(--ease-out) both;
+}
+
+.result-section:nth-of-type(2) {
+  animation-delay: 60ms;
+}
+
+.result-section:nth-of-type(3) {
+  animation-delay: 120ms;
+}
+
+.result-section:nth-of-type(4) {
+  animation-delay: 180ms;
+}
+
+.result-section:last-child {
+  margin-bottom: 0;
+}
+
+.result-section h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 0.45rem;
+}
+
+.meal-list,
+.grocery-list,
+.sub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.meal-item,
+.grocery-item,
+.sub-item {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.meal-item .meal-slot {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.tag.cheaper {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.budget-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.budget-status {
+  display: inline-block;
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.budget-status.feasible {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.budget-status.over {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.budget-status.adjusted {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.chef-note {
+  margin-top: 1rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--surface-raised);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  animation: fade-in-up 280ms var(--ease-out) both;
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 1rem;
+}
+
+/* Hover states gated behind a real pointer so taps don't leave them stuck. */
+@media (hover: hover) and (pointer: fine) {
+  select:hover,
+  input[type="number"]:hover,
+  input[type="password"]:hover {
+    border-color: var(--text-muted);
+  }
+
+  details summary:hover {
+    color: var(--accent);
+  }
+
+  .meal-item:hover,
+  .grocery-item:hover,
+  .sub-item:hover {
+    border-color: var(--text-muted);
+  }
+}
+
+/* Reduced motion: keep gentle opacity fades that aid comprehension, but
+   strip all movement (translate/scale/spin-driven position changes). */
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .card,
+  .result-section,
+  .chef-note {
+    animation-name: reduced-fade;
+  }
+
+  @keyframes reduced-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .skip-link {
+    transition: none;
+  }
+
+  button.primary:hover,
+  button.primary:active {
+    transform: none;
+  }
+}
